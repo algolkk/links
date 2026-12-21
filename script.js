@@ -28,8 +28,8 @@ const showToast = (message, isSuccess = true) => {
 
 const showTippy = (className, content, placement = "top") => {
   tippy(className, {
-    content: content,
-    placement: placement,
+    content,
+    placement,
   });
 };
 
@@ -46,11 +46,9 @@ document.querySelector(".discord").addEventListener("click", () => {
     });
 });
 
-showTippy('.me', 'Party Chicken');
-showTippy('.lotuskey', "Lotuskey (Personal Misskey Server)");
-showTippy('.steam', 'Steam');
-showTippy('.discord', 'Discord');
-showTippy('.github', 'Github');
-showTippy('.twitch', 'Twitch');
-showTippy('.fedibird', 'Fedibird');
-// showTippy('.question', '???');
+showTippy(".me", "Gaming Chicken");
+showTippy(".misskey", "Misskey");
+showTippy(".blog", "Blog");
+showTippy(".steam", "Steam");
+showTippy(".discord", "Discord:" + discordId);
+showTippy(".twitch", "Twitch");

@@ -1,181 +1,425 @@
-@font-face {
-  font-family: "x14y24pxHeadUpDaisy";
-  src: url("/font/x14y24pxHeadUpDaisy.woff2") format("woff2"),
-    url("/font/x14y24pxHeadUpDaisy.woff") format("woff");
-}
-
 body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
+  /* フッター下端から画面下端までの距離。ロゴ上の余白を見ながらここで調整する */
+  --footer-gap: 2rem;
+  --footer-height: 24px;
+  /* 固定フッターの領域。コンテンツがフッターに重ならないよう body の下側に確保する */
+  --footer-space: calc(var(--footer-gap) + var(--footer-height));
+
+  position: relative;
   display: flex;
+  min-height: 100vh;
+  /* モバイルのアドレスバーを除いた実際の表示高さに合わせ、不要なスクロールを防ぐ */
+  min-height: 100dvh;
+  box-sizing: border-box;
+  margin: 0;
+  /* 中央寄せのままだとロゴ上の余白が大きく見えるため、下側に余白を足して少し上寄せにする */
+  padding-bottom: calc(20vh + var(--footer-space));
   justify-content: center;
   align-items: center;
-  background-color: #362f2d;
+  background-color: #141414;
+  color: #f0f0f0;
   font-family: "x14y24pxHeadUpDaisy", Arial, sans-serif;
 }
 
-.card {
-  position: relative;
-  width: 90%;
-  max-width: 400px;
-  padding-block: 1rem;
-  padding-inline: 2rem;
-  background-color: #483b35;
-  border-radius: 1rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border: 3px solid rgba(255, 192, 203, 0.3);
+.container {
+  width: 80%;
+  max-width: 1200px;
+  /* 上下の margin はページ高さに加算されてスクロールの原因になるため左右だけにする */
+  margin: 0 3rem;
+  padding: 2rem;
+}
+
+.content {
+  text-align: center;
 }
 
 .title {
-  text-align: center;
-  color: #ffb6c1;
-  margin-bottom: 1.5rem;
-  font-size: 1.8rem;
-  font-weight: bold;
+  cursor: default;
 }
 
-.profile-container {
-  text-align: center;
-  margin-bottom: 2rem;
+.name-logo {
   position: relative;
-  width: 96px;
-  height: 96px;
-  margin-left: auto;
-  margin-right: auto;
+  display: inline-block;
 }
 
-.profile-image {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  /* border: 3px solid rgba(255, 182, 193, 0.3); */
-  border: 3px solid transparent;
-  object-fit: cover;
+/* 行の余白で span が画像より縦に伸び、マスクがずれるのを防ぐ */
+.name-logo img {
+  display: block;
 }
 
-/* hearts */
-.floating-heart {
+/* ロゴ画像自体をマスクにし、白い部分だけを流れる緑で塗り替える */
+.name-logo::after {
+  content: "";
   position: absolute;
-  width: 20px;
-  height: 20px;
-  pointer-events: none;
-  opacity: 0;
-  fill: crimson;
-}
-
-.profile-container:hover .floating-heart:nth-child(2) {
-  animation: floatHeart1 2s ease-out infinite;
-}
-
-.profile-container:hover .floating-heart:nth-child(3) {
-  animation: floatHeart2 2s ease-out 1s infinite;
-}
-
-/* heart(right) */
-@keyframes floatHeart1 {
-  0% {
-    opacity: 0;
-    transform: translate(40px, -50px);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(40px, -60px);
-  }
-  80% {
-    opacity: 0.5;
-    transform: translate(40px, -80px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(40px, -90px);
-  }
-}
-
-/* heart(left) */
-@keyframes floatHeart2 {
-  0% {
-    opacity: 0;
-    transform: translate(-50px, -50px);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(-50px, -60px);
-  }
-  90% {
-    opacity: 0;
-    transform: translate(-50px, -80px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50px, -90px);
-  }
-}
-
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  background-color: #5a4b44;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 0.75rem;
-  border: 3px solid rgba(255, 192, 203, 0.2);
-  transition: all 0.3s ease;
-}
-
-.nav-link:hover {
-  background-color: #6d392f;
-  transform: scale(1.05);
-}
-
-.nav-link-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.nav-link-heart {
-  color: #ffb6c1;
+  inset: 0;
+  -webkit-mask: url("./img/name.png") center / 100% 100% no-repeat;
+  mask: url("./img/name.png") center / 100% 100% no-repeat;
+  /*
+   * 10px 幅の段階的な色で 120px 幅の帯を作り、ドット単位で光る見た目にする。
+   * 繰り返し幅 500px はロゴ幅 (最大 350px) + 帯幅より広く、帯は常に 1 本しか乗らない。
+   */
+  background: linear-gradient(
+    90deg,
+    #26b030 0px 10px,
+    #30cc36 10px 20px,
+    #44e83c 20px 30px,
+    #70ff50 30px 40px,
+    #b0ff98 40px 50px,
+    #f0ffe8 50px 60px,
+    #f0ffe8 60px 70px,
+    #b0ff98 70px 80px,
+    #70ff50 80px 90px,
+    #44e83c 90px 100px,
+    #30cc36 100px 110px,
+    #26b030 110px 120px,
+    #1f9a2a 120px 500px
+  );
+  background-size: 500px 100%;
   opacity: 0;
   transition: opacity 0.3s ease;
-  width: 16px;
-  height: 16px;
 }
 
-.nav-link:hover .nav-link-heart {
+.name-logo:hover {
+  filter: drop-shadow(0 0 6px rgba(90, 255, 60, 0.6));
+}
+
+.name-logo:hover::after {
   opacity: 1;
+  /* steps で 10px ずつ送り、キーが順番に点灯していくような流れ方にする */
+  animation: pixel-wave 2.5s steps(50) infinite;
 }
 
-.timeline {
-  padding-block: 1rem;
+/* 帯がロゴの左外から入ってくるよう、帯幅ぶん左から始めて 1 周期 (500px) 送る */
+@keyframes pixel-wave {
+  from {
+    background-position-x: -120px;
+  }
+
+  to {
+    background-position-x: 380px;
+  }
 }
 
-.footer {
-  text-align: center;
-  color: rgba(255, 182, 193, 0.6);
-  font-size: 0.875rem;
-  margin-top: 1rem;
-  width: 100%;
-  max-width: 400px;
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  margin: 0 0 50px;
+  padding: 20px 0;
+  gap: 20px;
+  justify-content: center;
 }
 
-.copyright {
-  letter-spacing: 0.05em;
-}
-
-.container {
+.round-button {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  min-height: 100vh;
-  align-items: center;  
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 24px;
+  background-color: #1f1f1f;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* --hover-color を持たないボタン (me) は背景を変えず、白っぽく光らせる */
+.round-button:hover {
+  background-color: var(--hover-color, #1f1f1f);
+  box-shadow: 0 0 16px 2px
+    color-mix(
+      in srgb,
+      var(--glow-color, var(--hover-color, #ffffff)) 35%,
+      transparent
+    );
+}
+
+/*
+ * ロゴと同じ流れるウェーブをボタン背景にも付ける。
+ * ボタン本来の色を白と段階的に混ぜて帯を作り、色味を保ったまま少しネオン調にする。
+ * ボタンは小さいので 5px 単位のドット、帯幅 40px・繰り返し幅 160px で常に 1 本だけ乗せる。
+ */
+.round-button::before {
+  --wave-base: var(--hover-color, #1f1f1f);
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wave-base), #ffffff 10%) 0px 5px,
+    color-mix(in srgb, var(--wave-base), #ffffff 20%) 5px 10px,
+    color-mix(in srgb, var(--wave-base), #ffffff 35%) 10px 15px,
+    color-mix(in srgb, var(--wave-base), #ffffff 55%) 15px 20px,
+    color-mix(in srgb, var(--wave-base), #ffffff 55%) 20px 25px,
+    color-mix(in srgb, var(--wave-base), #ffffff 35%) 25px 30px,
+    color-mix(in srgb, var(--wave-base), #ffffff 20%) 30px 35px,
+    color-mix(in srgb, var(--wave-base), #ffffff 10%) 35px 40px,
+    var(--wave-base) 40px 160px
+  );
+  background-size: 160px 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.round-button:hover::before {
+  opacity: 1;
+  animation: button-wave 2.8s steps(32) infinite;
+}
+
+@keyframes button-wave {
+  from {
+    background-position-x: -40px;
+  }
+
+  to {
+    background-position-x: 120px;
+  }
+}
+
+/* me ボタンは色相を 1 周させた虹色の帯 (100px で 1 周期) を流すレインボーウェーブにする */
+.round-button.me::before {
+  background: linear-gradient(
+    90deg,
+    hsl(0, 35%, 40%) 0px 5px,
+    hsl(18, 35%, 40%) 5px 10px,
+    hsl(36, 35%, 40%) 10px 15px,
+    hsl(54, 35%, 40%) 15px 20px,
+    hsl(72, 35%, 40%) 20px 25px,
+    hsl(90, 35%, 40%) 25px 30px,
+    hsl(108, 35%, 40%) 30px 35px,
+    hsl(126, 35%, 40%) 35px 40px,
+    hsl(144, 35%, 40%) 40px 45px,
+    hsl(162, 35%, 40%) 45px 50px,
+    hsl(180, 35%, 40%) 50px 55px,
+    hsl(198, 35%, 40%) 55px 60px,
+    hsl(216, 35%, 40%) 60px 65px,
+    hsl(234, 35%, 40%) 65px 70px,
+    hsl(252, 35%, 40%) 70px 75px,
+    hsl(270, 35%, 40%) 75px 80px,
+    hsl(288, 35%, 40%) 80px 85px,
+    hsl(306, 35%, 40%) 85px 90px,
+    hsl(324, 35%, 40%) 90px 95px,
+    hsl(342, 35%, 40%) 95px 100px
+  );
+  background-size: 100px 100%;
+}
+
+.round-button.me:hover::before {
+  animation: rainbow-wave 3s steps(20) infinite;
+}
+
+@keyframes rainbow-wave {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: 100px;
+  }
+}
+
+/* question は無効なボタンなので、ホバーしても反応させない */
+.round-button.question {
+  cursor: default;
+}
+
+.round-button.question:hover {
+  /* 通常時と同じ影のままにして、光らせない */
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.round-button.question::before {
+  content: none;
+}
+
+.round-button a {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.round-button img {
+  position: relative;
+  z-index: 3;
+  width: 50%;
+  height: 50%;
+  padding: 10px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.round-button.me img,
+.round-button.blog img {
+  width: 70%;
+  height: 70%;
+}
+
+.round-button.me img {
+  filter: grayscale(35%);
+}
+
+/* 詳細度でメディアクエリの padding: 8px を上書きし、狭い画面でも 10px を保つ */
+.round-button.blog img,
+.round-button.misskey img {
+  padding: 10px;
+}
+
+.round-button.blog img {
+  filter: grayscale(100%);
+}
+
+.round-button.blog img:hover {
+  filter: none;
+}
+
+.round-button.me:hover {
+  cursor: default;
+  animation: rainbow 3s linear infinite;
+}
+
+/* 背景はレインボーウェーブに任せ、周りの光の色だけを虹色に変化させる */
+@keyframes rainbow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px hsla(0, 35%, 40%, 0.5);
+  }
+
+  16.67% {
+    box-shadow: 0 0 10px hsla(60, 35%, 40%, 0.5);
+  }
+
+  33.33% {
+    box-shadow: 0 0 10px hsla(120, 35%, 40%, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 10px hsla(180, 35%, 40%, 0.5);
+  }
+
+  66.67% {
+    box-shadow: 0 0 10px hsla(240, 35%, 40%, 0.5);
+  }
+
+  83.33% {
+    box-shadow: 0 0 10px hsla(300, 35%, 40%, 0.5);
+  }
+}
+
+.round-button.misskey {
+  --hover-color: #86b300;
+}
+
+.round-button.blog {
+  --hover-color: #99cc99;
+}
+
+.round-button.discord {
+  --hover-color: #5865f2;
+}
+
+.round-button.steam {
+  --hover-color: #004b66;
+  --glow-color: #66c0f4;
+}
+
+.round-button.twitch {
+  --hover-color: #9146ff;
+}
+
+/* 画面下端に固定する */
+.footer {
+  position: fixed;
+  right: 0;
+  bottom: var(--footer-gap);
+  left: 0;
+  font-size: 18px;
+}
+
+.footer p {
+  margin: 0;
+  line-height: var(--footer-height);
+}
+
+@media screen and (max-width: 959px) {
+  .container {
+    width: 90%;
+    padding: 1.5rem;
+  }
+
+  .title img {
+    width: 340px;
+  }
+
+  .button-grid {
+    gap: 15px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .container {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .title img {
+    width: 300px;
+  }
+
+  .button-grid {
+    grid-template-columns: repeat(3, 90px);
+    gap: 10px;
+  }
+
+  .round-button {
+    width: 90px;
+    height: 90px;
+  }
+
+  .round-button img {
+    padding: 8px;
+  }
+}
+
+/* 高さが低い画面でも全要素を画面内に収め、スクロールさせないように余白を詰める */
+@media screen and (max-height: 700px) {
+  .container {
+    padding-block: 0.5rem;
+  }
+
+  .button-grid {
+    margin-bottom: 30px;
+    padding: 10px 0;
+  }
+}
+
+/* さらに低い画面ではボタン自体を小さくする */
+@media screen and (max-height: 560px) {
+  body {
+    padding-bottom: var(--footer-space);
+  }
+
+  .button-grid {
+    grid-template-columns: repeat(3, 80px);
+    gap: 10px;
+  }
+
+  .round-button {
+    width: 80px;
+    height: 80px;
+  }
 }
